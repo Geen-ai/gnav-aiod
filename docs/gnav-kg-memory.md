@@ -1,6 +1,6 @@
 # gnav-kg-memory
 
-**Version 0.1.0 · Apache-2.0 · AI-Builder MCP tool node · CPU-only**
+**Version 0.1.1 · Apache-2.0 · AI-Builder MCP tool node · CPU-only**
 
 gnav-kg-memory is a **knowledge-graph memory with sources** for agents built with the
 AI-Builder **LLM-Connector**. It is packaged as an MCP (Model Context Protocol) tool node.
@@ -11,8 +11,8 @@ everything that source contributed.
 ## Intended use
 
 - An assistant that answers questions on a set of documents and always cites the source.
-- Keeping an agent's knowledge current: when a guideline is withdrawn, forget it and what
-  it contributed disappears.
+- Removing a source document on request: `forget_document` removes what that document
+  contributed and keeps what other sources still support.
 - It stores **knowledge from sources, never data about people**. It has no user, session
   or preference tools.
 
@@ -61,8 +61,9 @@ deployment must make it reachable only from the pipeline.
 
 ## Status
 
-Onboarded on AI-Builder on 8 December 2026. A demo pipeline with the LLM-Connector
-follows by 8 January 2027.
+Version 0.1.1 onboarded on AI-Builder on 11 December 2026 and published in the public
+AI-Builder catalogue on 17 December 2026. A demo with the LLM-Connector runs on AI-Runner
+since 21 December 2026.
 
 ## Licence
 

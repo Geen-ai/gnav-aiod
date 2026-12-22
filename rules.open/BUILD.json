@@ -1,0 +1,54 @@
+{
+  "_doc": "Build record of rules.open/lexicon/corpus-ner.json: when it was built, from which queries, and what was left out.",
+  "built_on": "2026-12-21",
+  "sources": [
+    {
+      "id": "wikidata",
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/",
+      "licence": "CC0 1.0 (structured data)",
+      "licence_url": "https://www.wikidata.org/wiki/Wikidata:Copyright",
+      "attribution": "Contains data from Wikidata (CC0 1.0). No attribution is required; it is given as good practice."
+    }
+  ],
+  "queries": {
+    "symptoms": {
+      "kind": "symptom",
+      "records": 231,
+      "sparql": "SELECT ?item ?label ?en (GROUP_CONCAT(DISTINCT ?alias; separator=\"\\u001f\") AS ?aliases) WHERE {\n  VALUES ?class { wd:Q169872 wd:Q1441305 } ?item wdt:P31 ?class .\n  # Only concepts with an article on the Italian Wikipedia: a coarse quality filter.\n  ?article schema:about ?item ; schema:isPartOf <https://it.wikipedia.org/> .\n  ?item rdfs:label ?label . FILTER(LANG(?label) = \"it\")\n  OPTIONAL { ?item rdfs:label ?en . FILTER(LANG(?en) = \"en\") }\n  OPTIONAL { ?item skos:altLabel ?alias . FILTER(LANG(?alias) = \"it\") }\n} GROUP BY ?item ?label ?en"
+    },
+    "conditions": {
+      "kind": "condition",
+      "records": 1985,
+      "sparql": "SELECT ?item ?label ?en (GROUP_CONCAT(DISTINCT ?alias; separator=\"\\u001f\") AS ?aliases) WHERE {\n  ?item wdt:P494 ?icd10 .\n  # Only concepts with an article on the Italian Wikipedia: a coarse quality filter.\n  ?article schema:about ?item ; schema:isPartOf <https://it.wikipedia.org/> .\n  ?item rdfs:label ?label . FILTER(LANG(?label) = \"it\")\n  OPTIONAL { ?item rdfs:label ?en . FILTER(LANG(?en) = \"en\") }\n  OPTIONAL { ?item skos:altLabel ?alias . FILTER(LANG(?alias) = \"it\") }\n} GROUP BY ?item ?label ?en"
+    },
+    "specialties": {
+      "kind": "specialty",
+      "records": 118,
+      "sparql": "SELECT ?item ?label ?en (GROUP_CONCAT(DISTINCT ?alias; separator=\"\\u001f\") AS ?aliases) WHERE {\n  ?item wdt:P31 wd:Q930752 .\n  # Only concepts with an article on the Italian Wikipedia: a coarse quality filter.\n  ?article schema:about ?item ; schema:isPartOf <https://it.wikipedia.org/> .\n  ?item rdfs:label ?label . FILTER(LANG(?label) = \"it\")\n  OPTIONAL { ?item rdfs:label ?en . FILTER(LANG(?en) = \"en\") }\n  OPTIONAL { ?item skos:altLabel ?alias . FILTER(LANG(?alias) = \"it\") }\n} GROUP BY ?item ?label ?en"
+    }
+  },
+  "counts": {
+    "records": 2334,
+    "entries": 2076,
+    "terms": 3048,
+    "by_kind": {
+      "specialty": 105,
+      "symptom": 211,
+      "condition": 1760
+    },
+    "rejected_by_reason": {
+      "excluded term": 55,
+      "single-word alias": 437,
+      "Italian label identical to the English one": 112,
+      "already used by another concept": 13,
+      "shorter than 4 characters": 2,
+      "excluded prefix \"test di\"": 5,
+      "concept already listed as symptom": 85,
+      "short acronym": 1,
+      "contains digits": 22,
+      "longer than 8 words": 4,
+      "wiki template, not a concept": 13
+    }
+  }
+}

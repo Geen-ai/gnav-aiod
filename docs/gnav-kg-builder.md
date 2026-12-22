@@ -1,6 +1,6 @@
 # gnav-kg-builder
 
-**Version 0.2.0 · Apache-2.0 · AI-Builder container · CPU-only · no language model**
+**Version 0.2.1 · Apache-2.0 · AI-Builder container · CPU-only · no language model**
 
 gnav-kg-builder turns the entities extracted by [gnav-corpus-ner](gnav-corpus-ner.md)
 into **knowledge-graph fragments**. Every node and every relation carries its source. It is
